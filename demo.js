@@ -97,8 +97,8 @@ function startDemo() {
     const width = document.documentElement.clientWidth;
     scale = mobile.matches ? 1 : width / 1920;
     document.documentElement.style.setProperty('--scale', scale);
-    // Keep the text, arrow and pinned CTA 32 viewport pixels above the fold.
-    heroRow = innerHeight - 32;
+    // Align the description, arrow and pinned CTA above the bottom 5% of the viewport.
+    heroRow = innerHeight * 0.95;
     hero.style.setProperty('--hero-row', heroRow / scale + 'px');
     hero.style.setProperty('--hero-stop', heroStop / scale + 'px');
     main.style.height = Math.ceil(page.getBoundingClientRect().height) + 'px';
