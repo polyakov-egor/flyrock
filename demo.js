@@ -97,8 +97,9 @@ function startDemo() {
     const width = document.documentElement.clientWidth;
     scale = mobile.matches ? 1 : width / 1920;
     document.documentElement.style.setProperty('--scale', scale);
-    // Keep a 3% viewport-height inset under the description, arrow and pinned CTA.
-    heroRow = innerHeight * 0.97;
+    // Keep the description, arrow and pinned CTA on the same baseline.
+    const heroInset = innerHeight * 0.04;
+    heroRow = innerHeight - heroInset;
     hero.style.setProperty('--hero-row', heroRow / scale + 'px');
     hero.style.setProperty('--hero-stop', heroStop / scale + 'px');
     main.style.height = Math.ceil(page.getBoundingClientRect().height) + 'px';
