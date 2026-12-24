@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru" class="demo-locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLYROCK — Демо</title>
+  <link rel="preload" as="image" media="(min-width: 1280px)" fetchpriority="high"
+        imagesrcset="assets/hero-drilling-2304.webp 2304w, assets/hero-drilling-3024.webp 3024w, assets/hero-drilling-4096.webp 4096w"
+        imagesizes="157.39vw">
+  <link rel="preload" as="image" href="assets/geo-quarry.webp" media="(min-width: 1280px)" fetchpriority="low">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="style.css?v=services76">
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script defer src="equipment.js?v=truck-poses"></script>
+  <link rel="stylesheet" href="access.css">
+  <script defer src="access.js"></script>
+  <script defer src="shared.js?v=access1"></script>
+  <script defer src="demo.js?v=light75"></script>
+</head>
+<body>
+  <div class="preloader" role="status" aria-label="Загрузка FLYROCK">
+    <div class="preloader-logo">
+      <img class="preloader-mark" src="assets/preloader-mark.svg" alt="" fetchpriority="high">
+      <div class="preloader-mask">
+        <img src="assets/preloader-name.svg" alt="" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+  <div class="desktop-notice">
+    <h1>Демо доступно только<br>для десктопных платформ</h1>
+    <p>Откройте страницу на экране от 1280 px</p>
+  </div>
+  <template id="desktop-demo">
+  <header>
+    <div class="header-bar">
+      <button class="brand" aria-label="FLYROCK — обновить страницу">
+        <img src="assets/logo-light.svg" alt="">
+      </button>
+      <div class="navigation">
+        <nav aria-label="Разделы сайта">
+          <a class="nav-link" href="excavation.html">Услуги</a>
+          <span class="nav-link">Техника и оборудование</span>
+          <span class="nav-link">Проекты</span>
+          <span class="nav-link">О компании</span>
+        </nav>
+        <div class="contact">
+          <span class="nav-link">Вакансии</span>
+          <span class="nav-link">Контакты</span>
+          <span class="pill invite">Пригласить на тендер<img src="assets/hero-next.svg" alt=""></span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="hero" id="hero">
+        <img class="hero-photo" src="assets/hero-drilling-3024.webp" alt="" fetchpriority="high"
+             srcset="assets/hero-drilling-2304.webp 2304w, assets/hero-drilling-3024.webp 3024w, assets/hero-drilling-4096.webp 4096w"
+             sizes="157.39vw">
+        <h1><span>Весь цикл</span><br>горных<br><span>работ</span></h1>
+        <button class="disc scroll-down" data-jump="about" aria-label="Перейти к разделу о компании">
+          <img src="assets/hero-arrow.svg" alt="">
+        </button>
+        <div class="hero-copy">
+          <p>FLYROCK берёт на себя все этапы <br>открытых горных работ — от подготовки <br>карьера до транспортировки <br>и складирования породы</p>
+          <a class="pill" href="excavation.html">Наши услуги<img src="assets/hero-next.svg" alt=""></a>
+        </div>
+        <button type="button" class="more hero-projects">Наши проекты<img src="assets/hero-next.svg" alt=""></button>
+      </section>
+      <section id="about" class="about" aria-label="О компании">
+        <div class="rocks" aria-hidden="true">
+          <img class="upper" src="assets/rock.webp" alt="">
+          <div class="engraved"><img src="assets/brand-rock.webp" alt=""></div>
+        </div>
+        <p class="label section-tag company">О компании</p>
+        <div class="story">
+          <h2>FLYROCK <em>более 10 лет</em> работает<br>
+            в горнодобывающей отрасли, предлагая<br>
+            качественные услуги и решения<br>
+            с использованием современного<br>
+            оборудования</h2>
+          <div class="actions">
+            <span class="pill">О компании<img src="assets/hero-next.svg" alt=""></span>
+            <div class="arrows" role="group" aria-label="Показатели компании">
+              <button class="disc" aria-label="Предыдущий показатель" data-step="-1"><img src="assets/prev.svg" alt=""></button>
+              <button class="disc" aria-label="Следующий показатель" data-step="1"><img src="assets/next.svg" alt=""></button>
+            </div>
+          </div>
+          <button class="progress" aria-label="Приостановить смену показателей"><span></span></button>
+          <div class="stats">
+            <div class="stat">
+              <p>Соблюдение согласованных сроков наших проектов</p>
+              <div class="number">99<span>.0</span><span>%</span></div>
+            </div>
+            <div class="stat" aria-hidden="true">
+              <p>Доля уникальных решений в наших проектах</p>
+              <div class="number">80<span>.0</span><span>%</span></div>
+            </div>
+            <div class="stat" aria-hidden="true">
+              <p>Единиц современной спецтехники</p>
+              <div class="number">100<span>.0</span><span>+</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="services" aria-label="Наши услуги">
+        <div class="equipment">
+          <canvas role="img" aria-label="Буровая установка"></canvas>
+          <div class="still"><img src="assets/rig.webp" alt="Буровая установка" loading="lazy"></div>
+        </div>
+        <div class="heading">
+          <p class="label section-tag">Наши услуги</p>
+          <h2 aria-live="polite">Буровзрывные<br>работы</h2>
+        </div>
+        <div class="choices">
+          <div class="selector" role="group" aria-label="Выбор услуги">
+            <button data-machine="rig" aria-pressed="true"><img src="assets/rig-icon.svg" alt="">Буровзрывные работы</button>
+            <button data-machine="excavator" aria-pressed="false"><img src="assets/excavator-icon.svg" alt="">Экскавация горной массы</button>
+            <button data-machine="truck" aria-pressed="false"><img src="assets/truck-icon.svg" alt="">Транспортировка</button>
+            <span>Проектирование БВР</span>
+            <a class="all" href="excavation.html">Все услуги<img src="assets/button-next-white.svg" alt=""></a>
+          </div>
+          <div class="note">
+            <img src="assets/info.svg" alt="">
+            <p>Каждый этап выполняется профессиональной командой <br>с соблюдением всех норм безопасности и экологических стандартов</p>
+          </div>
+        </div>
+        <aside>
+          <img src="assets/check.svg?v=48" alt="">
+          <div class="service-copy" data-service="rig">
+            <p class="service-lead">FLYROCK специализируется <br>на проведении взрывных работ</p>
+            <p>Обеспечиваем высококачественные<br>услуги с использованием смесительно-<br>зарядных машин различных модификаций,<br>что позволяет нам эффективно выполнять<br>задачи любого уровня сложности</p>
+          </div>
+          <div class="service-copy" data-service="excavator" hidden>
+            <p class="service-lead">FLYROCK выполняет <br>экскавацию горной массы</p>
+            <p>Используем мощные экскаваторы <br>и фронтальные погрузчики для работы <br>с различными типами горных пород. <br>Оптимизируем процесс погрузки, сокращая <br>простои техники и затраты заказчика</p>
+          </div>
+          <div class="service-copy" data-service="truck" hidden>
+            <p class="service-lead">FLYROCK обеспечивает <br>транспортировку горной массы</p>
+            <p>Доставляем горную массу к местам <br>переработки и складирования карьерными <br>самосвалами высокой грузоподъёмности. <br>Контролируем каждый этап перевозки, <br>соблюдая сроки и требования безопасности</p>
+          </div>
+          <a class="more" href="excavation.html">Узнать больше<img src="assets/more.svg" alt=""></a>
+        </aside>
+      </section>
+      <section class="fleet" id="fleet" aria-label="Техника и оборудование">
+        <p class="label section-tag">Техника и оборудование</p>
+        <h2>Собственный парк техники <br>под задачи карьера</h2>
+        <div class="fleet-cards">
+          <article class="machine-card drill" tabindex="0" aria-labelledby="drill-title">
+            <div class="machine-mask" aria-hidden="true">
+              <img class="machine-image" src="assets/cards/drill-card.webp" width="1200" height="1440" decoding="async" fetchpriority="low" alt="">
+            </div>
+            <p class="machine-tag"><span>Диаметр скважин</span> <span>до 230 мм</span></p>
+            <div class="machine-caption">
+              <p>Бурение</p>
+              <h3 id="drill-title">Буровые установки</h3>
+              <div class="machine-description">
+                <p>В компании эффективно используются высоко&shy;производительные буровые установки пневмоударного <br>и&nbsp;шарошечного бурения взрывных скважин диаметром <br>от&nbsp;90 до 230&nbsp;мм.</p>
+              </div>
+            </div>
+          </article>
+          <article class="machine-card digger" tabindex="0" aria-labelledby="digger-title">
+            <div class="machine-mask" aria-hidden="true">
+              <img class="machine-image" src="assets/cards/excavator-card.webp" width="1200" height="1440" decoding="async" fetchpriority="low" alt="">
+            </div>
+            <p class="machine-tag"><span>Объем ковша</span> <span>до 8 куб.м</span></p>
+            <div class="machine-caption">
+              <p>Выемка и погрузка</p>
+              <h3 id="digger-title">Экскаваторы</h3>
+              <div class="machine-description">
+                <p>Для выемки, перемещения и погрузки вскрышных пород <br>и полезного ископаемого используются карьерные экскаваторы с объемом ковша от 3 до 8 метров кубических.</p>
+              </div>
+            </div>
+          </article>
+          <article class="machine-card haul" tabindex="0" aria-labelledby="haul-title">
+            <div class="machine-mask" aria-hidden="true">
+              <img class="machine-image" src="assets/cards/truck-card.webp" width="1200" height="1440" decoding="async" fetchpriority="low" alt="">
+            </div>
+            <p class="machine-tag"><span>Грузоподъемность</span> <span>до 90 тонн</span></p>
+            <div class="machine-caption">
+              <p>Транспортировка</p>
+              <h3 id="haul-title">Карьерные самосвалы</h3>
+              <div class="machine-description">
+                <p>Для транспортировки и перемещения вскрышных пород <br>и&nbsp;полезного ископаемого используются карьерные самосвалы грузоподъемностью от 60 до 90 тонн.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <span class="pill fleet-all">Весь парк техники<img src="assets/hero-next.svg" alt=""></span>
+      </section>
+      <section class="geography" id="geography" aria-labelledby="geography-title">
+        <img class="geography-photo" src="assets/geo-quarry.webp" alt="" decoding="async" fetchpriority="low">
+        <div class="geography-heading">
+          <p class="label section-tag">География FLYROCK</p>
+          <h2 id="geography-title">Работаем в регионах<br>Дальнего Востока</h2>
+        </div>
+        <div class="geography-copy">
+          <p>Успешно реализовали проекты в нескольких<br>регионах Дальнего Востока и гордимся тем,<br>что каждый из них помог нашим заказчикам<br>достичь поставленных целей</p>
+          <span class="pill">Наши проекты<img src="assets/button-next-white.svg" alt=""></span>
+        </div>
+        <div class="region-card">
+          <p class="region-label">Регион присутствия</p>
+          <h3>Дальний Восток России</h3>
+          <div class="region-map" aria-hidden="true">
+            <img class="map-ellipse" src="assets/geo-ellipse.svg" alt="">
+            <img class="map-country" src="assets/geo-russia.svg" alt="">
+            <img class="map-east" src="assets/geo-east.svg?v=region-borders" alt="">
+            <span class="map-radius"><img src="assets/geo-radius.svg" alt=""></span>
+          </div>
+          <div class="region-result">
+            <span class="project-count">5</span>
+            <p>Успешно реализованных проектов</p>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="footer-terrain" aria-hidden="true">
+          <canvas></canvas>
+        </div>
+        <div class="footer-intro">
+          <img src="assets/logo-light.svg" alt="FLYROCK">
+          <p>Выполняем полный цикл<br>открытых горных работ на Дальнем<br>Востоке России с применением<br>собственного парка техники</p>
+          <span class="pill invite">Пригласить на тендер<img src="assets/hero-next.svg" alt=""></span>
+        </div>
+        <nav class="footer-menu" aria-labelledby="footer-nav">
+          <p class="footer-label" id="footer-nav">Навигация</p>
+          <a class="footer-link" href="excavation.html">Каталог услуг</a>
+          <span class="footer-link">Реализованные проекты</span>
+          <span class="footer-link">Техника и оборудование</span>
+          <span class="footer-link">Карьера в FLYROCK</span>
+          <span class="footer-link">О компании</span>
+          <span class="footer-link">Контакты</span>
+        </nav>
+        <address class="footer-contacts" id="contacts">
+          <div>
+            <p class="footer-label">Телефон</p>
+            <a class="footer-link" href="tel:+74162770877">+7 (4162) 77-08-77</a>
+          </div>
+          <div>
+            <p class="footer-label">Электронная почта</p>
+            <a class="footer-link" href="mailto:office_tvi@t-v-i.ru">office_tvi@t-v-i.ru</a>
+          </div>
+          <div>
+            <p class="footer-label">Адрес</p>
+            <p>675004, Амурская область,<br>г.&nbsp;Благовещенск, ул.&nbsp;Зейская, д.&nbsp;292</p>
+          </div>
+        </address>
+        <div class="footer-bottom">
+          <p>FLYROCK ©2026. Все права защищены</p>
+          <div class="footer-credit">
+            <span>Сделано в</span> <span class="footer-link footer-agency">CreativePeople</span>
+            <span class="footer-policy" hidden>Политика обработки персональных данных</span>
+          </div>
+          <button class="footer-link footer-top" data-jump="hero">К началу страницы<img src="assets/footer-up.svg" alt=""></button>
+        </div>
+      </footer>
+    </div>
+  </main>
+  </template>
+</body>
+</html>

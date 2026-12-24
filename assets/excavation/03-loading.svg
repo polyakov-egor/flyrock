@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Погрузка породы</title>
+<g id="Кузов" stroke="#ee4120" stroke-width="1.65">
+<path d="M19 121L86 82 206 151 139 190 19 121 49 187 127 232 139 190 M127 232L194 193 196 186.04"/>
+</g>
+<g id="Рёбра" stroke="#ee4120" stroke-width="1.25">
+<path d="M23.35 130.63L137.2 196.1 M52 147.1L65 196.2 M81 163.8L86 208.4 M110 180.45L107 220.5"/>
+</g>
+<g id="Козырёк" stroke="#ee4120" stroke-width="1.65">
+<path d="M139 190L206 151 227 163.1 160 202.1Z M160 202.1V207.1L227 168.1V163.1 M160 207.1L137.8 194.3"/>
+</g>
+<g id="Порода" stroke="#e9e9e9" stroke-width="1.25">
+<path d="M44 135.38L63 119 83 120 102 110 123 122 139 121 152 134 171 142 185 163.22 M83 120L91 138 74 152.63 M91 138L116 135 123 122 M116 135L130 151 110 173.33 M130 151L152 134 M130 151L156 159 168 173.12 M156 159L171 142"/>
+</g>
+<g id="Внутренний-борт" stroke="#ee4120" stroke-width="1.25">
+<path d="M86 82L99.4 111.36"/>
+</g>
+<g id="Траектория" stroke="#e9e9e9" stroke-width="1.08" opacity="0.42" stroke-dasharray="4 4">
+<path d="M77 57V119 M147 55V129 M110 67V135"/>
+</g>
+<g id="Камень" stroke="#e9e9e9" stroke-width="1.65">
+<path d="M77 57L91 33 115 24 141 35 147 55 137 60 110 67 88 61Z"/>
+</g>
+<g id="Грани" stroke="#e9e9e9" stroke-width="1.25">
+<path d="M77 57L106 49 126 42 141 35 M91 33L106 49 110 67 M126 42L137 60 M115 24L126 42"/>
+</g>
+<g id="Направление" stroke="#e9e9e9" stroke-width="1.25">
+<path d="M181 49V96 M173 88L181 96 189 88"/>
+</g>
+</svg>

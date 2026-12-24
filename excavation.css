@@ -1,0 +1,154 @@
+/* Same 1920 px artboard and fixed dot layer as the home page. */
+.excavation::before {
+  bottom: 0;
+  height: auto;
+}
+.excavation::after { content: none }
+header a, .crumbs a { color: inherit; text-decoration: none }
+.service-hero {
+  --window: calc(100dvh / var(--scale, 1));
+  --gutter: calc(60px / var(--scale, 1));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: max(1200px, var(--window));
+  padding: 148px 40px 0;
+  color: white;
+  background: #000000;
+}
+.quarry-photo {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.crumbs { display: flex; align-items: center; gap: 12px; color: #fff6 }
+.crumbs > :not(:last-child)::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 40%);
+}
+.crumbs > :not(:last-child) { display: flex; align-items: center; gap: inherit }
+.crumbs a { transition: color .3s }
+.crumbs a:is(:hover, :focus-visible) { color: white }
+.service-hero h1 {
+  margin-top: 60px;
+  font-weight: 400;
+  font-size: clamp(72px, (var(--window) - var(--gutter) - 440px) / 2, 180px);
+  line-height: .9;
+  letter-spacing: -.03em;
+}
+.service-dock {
+  position: absolute;
+  inset: auto 40px var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.service-summary { width: 477px; font-size: 24px; line-height: 1.2 }
+.service-icon { margin: -1px 0 39px -1px }
+.order-service {
+  width: 300px;
+  color: var(--black);
+  background: white;
+  --hover-color: var(--black);
+  --hover-bg: var(--grey);
+}
+@media (min-aspect-ratio: 3/1) {
+  .service-hero { padding-top: 104px }
+  .service-hero h1 {
+    margin-top: 28px;
+    font-size: clamp(48px, (var(--window) - var(--gutter) - 330px) / 2, 128px);
+  }
+  .service-icon { margin-bottom: 20px }
+}
+.service-about { min-height: 2639px; padding: 250px 40px 300px; color: var(--black) }
+.service-facts, .service-photos {
+  display: grid;
+  grid-template-columns: 755px 1fr;
+  gap: 20px;
+}
+.service-facts { align-items: end }
+.service-figure {
+  width: 445px;
+  color: #737373;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .02em;
+}
+.service-figure .number { margin: 0 0 24px; font-size: 220px; line-height: .9 }
+.service-figure .number span { margin-left: 0 }
+.service-details { display: grid; gap: 40px; width: 620px; font-size: 24px; line-height: 1.2 }
+.service-photos { margin-top: 200px; align-items: start }
+.service-photo { position: relative; overflow: clip }
+.service-photo img { position: absolute; top: 0 }
+.engineer { height: 696px }
+.engineer img { left: -51.52%; width: 157.59%; height: 105.75%; transform-origin: 64.4% 50% }
+.loading { height: 1100px }
+.loading img { left: -14.19%; width: 138.26%; height: 100%; transform-origin: 46.43% 50% }
+@media (prefers-reduced-motion: no-preference) {
+  /* Extra image area allows movement inside each fixed crop. */
+  .engineer img { scale: 1.1 }
+  .loading img { scale: 1.14 }
+}
+
+.stages {
+  color: white;
+  background: #0a0a0a;
+  padding: 250px 40px 300px;
+}
+.stages-heading {
+  display: grid;
+  grid-template-columns: 1065px 445px;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 120px;
+}
+.stages .section-tag { background: transparent; padding: 0; color: #737373 }
+.stages h2 { font-size: 124px; font-weight: 500; letter-spacing: -.03em }
+.stages-intro {
+  padding-block: 12px;
+  color: #fff9;
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 400;
+}
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  height: 600px;
+  padding: 40px;
+  background: var(--black);
+  color: #fff6;
+}
+.stage:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px }
+.stage-index {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed #fff3;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.stage-index span, .stage h3 { color: white }
+.stage-art { display: grid; place-items: center; pointer-events: none }
+.stage-art svg { display: block }
+.stage-art.is-pending { visibility: hidden }
+.stage h3 { margin: 0 0 10px; font-size: 24px; line-height: 29px; font-weight: 500 }
+.stage p { font-size: 18px; line-height: 23px; font-weight: 400 }

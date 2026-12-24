@@ -1,0 +1,89 @@
+@media (min-width: 1280px) {
+  .demo-locked body { background: #0a0a0a }
+  .demo-locked .preloader { visibility: hidden }
+  .access {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+    overflow: auto;
+    padding: 120px 0;
+    color: white;
+    background: url("assets/footer-dots.svg") center / 1920px 1300px repeat;
+  }
+  .access-brand {
+    position: absolute;
+    left: max(32px, 2.083vw);
+    top: 20px;
+    width: clamp(148px, 8.94vw, 220px);
+  }
+  .access-rock {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 50%;
+    width: min(52vw, 92vh);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .access-form {
+    position: relative;
+    width: clamp(440px, 30vw, 660px);
+    margin-left: 12.5vw;
+  }
+  .access-form h1 {
+    font: 500 clamp(54px, 4vw, 88px)/1 Aeonik, sans-serif;
+    letter-spacing: -.04em;
+    margin-bottom: 48px;
+  }
+  .access-field { position: relative }
+  .access-field input {
+    width: 100%;
+    height: 60px;
+    padding: 0 60px 0 19px;
+    font: 400 18px/1 Aeonik, sans-serif;
+    border: 1px solid #ffffff45;
+    border-radius: var(--control-radius);
+    background: var(--black);
+    color: white;
+    outline: none;
+    caret-color: var(--paper);
+    transition: border-color .2s;
+  }
+  .access-field input::placeholder { color: #fff9 }
+  .access-field input:focus { border-color: var(--paper) }
+  .access-field input[aria-invalid] { border-color: #ff765e }
+  .access-eye {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 60px;
+    display: grid;
+    place-items: center;
+    color: #fff9;
+  }
+  .access-eye:hover { color: white }
+  .access-eye[aria-pressed="false"] .access-slash { display: none }
+  .access-open {
+    --arrow-bg: var(--black);
+    --hover-bg: white;
+    --hover-color: var(--black);
+    margin-top: 12px;
+    width: 100%;
+    height: 60px;
+    padding-right: 6px;
+    font-size: 18px;
+    background: var(--paper);
+    color: var(--black);
+  }
+  .access-open .arrow-roll { flex-basis: 48px; height: 48px }
+  #access-error {
+    position: absolute;
+    top: calc(100% + 16px);
+    color: #ff8972;
+    font-weight: 400;
+  }
+}
+@media (width < 1280px) {
+  .access { display: none }
+}
