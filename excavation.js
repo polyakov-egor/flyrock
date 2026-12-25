@@ -8,7 +8,7 @@ function startExcavation() {
   const hero = page.querySelector('.service-hero');
   const quarry = hero.querySelector('.quarry-photo');
   const dock = hero.querySelector('.service-dock');
-  const photos = Array.from(page.querySelectorAll('.service-photo'), frame => ({
+  const photos = Array.from(page.querySelectorAll('.service-photos .service-photo'), frame => ({
     frame, image: frame.querySelector('img')
   }));
   const header = document.querySelector('header');
@@ -94,6 +94,7 @@ function initTechGallery(gallery) {
   const buttons = [...gallery.querySelectorAll('button')];
   const slides = [...gallery.querySelectorAll('.tech-slide')];
   const images = slides.map(slide => slide.querySelector('img'));
+  setupPhotoReveal(slides[0], [images[0]]);
   let active = 0, request = 0, visible = false, timer;
 
   function updatePlayback() {
