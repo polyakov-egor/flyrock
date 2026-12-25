@@ -126,14 +126,14 @@ function initTechGallery(gallery) {
     if (reduced.matches) return;
 
     previous.hidden = false;
-    const timing = {duration: 950, easing: 'cubic-bezier(.65,0,.2,1)'};
+    const timing = {duration: 950, easing: 'cubic-bezier(.76,0,.2,1)'};
     previous.animate({filter: ['brightness(1)', 'brightness(.8)']}, timing);
     images[index].animate({transform: ['scale(1.09)', 'scale(1)']}, timing);
-    // Match the service photo notch, independent of the image crop and zoom.
-    const mask = y => `polygon(0 0, 100% 0, 100% ${y}, 58.6% calc(${y} + 22.14cqw),
-      51.56% calc(${y} + 22.14cqw), 51.56% calc(${y} + 27.35cqw), 0 ${y})`;
+    // Sweep the preloader's leading edge across the photo, independent of zoom.
+    const mask = x => `polygon(0 0, ${x} 0, calc(${x} + var(--step)) 37%,
+      calc(${x} + var(--step)) 47.6%, calc(${x} + var(--tip)) 47.6%, ${x} 100%, 0 100%)`;
     const reveal = current.animate({
-      clipPath: [mask('-27.35cqw'), mask('100%')], zIndex: [1, 1]
+      clipPath: [mask('calc(-1 * var(--tip))'), mask('100%')], zIndex: [1, 1]
     }, {...timing, fill: 'forwards'});
     reveal.onfinish = () => {
       previous.hidden = true;

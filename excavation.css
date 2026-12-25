@@ -66,7 +66,7 @@ header a, .crumbs a { color: inherit; text-decoration: none }
 }
 .service-summary { width: 477px; font-size: 24px; line-height: 1.2 }
 .service-icon { margin: -1px 0 39px -1px }
-.order-service {
+.service-projects {
   width: 300px;
   color: var(--black);
   background: white;
@@ -201,6 +201,7 @@ header a, .crumbs a { color: inherit; text-decoration: none }
   transform-origin: top;
   transform: scaleY(0);
 }
-.tech-photos { position: relative; overflow: clip; background: #f3f3f3; container-type: inline-size }
+.tech-photos { position: relative; overflow: clip; background: #f3f3f3 }
+.tech-slide { --tip: 18%; --step: calc(var(--tip) * .712) }
 .tech-slide, .tech-slide img { position: absolute; inset: 0 }
 .tech-slide:first-child img { top: -21.12%; height: 161.76%; object-fit: fill }
