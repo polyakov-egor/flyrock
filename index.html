@@ -10,13 +10,13 @@
         imagesizes="157.39vw">
   <link rel="preload" as="image" href="assets/geo-quarry.webp" media="(min-width: 1280px)" fetchpriority="low">
   <link rel="stylesheet" href="vendor/lenis/lenis.css">
-  <link rel="stylesheet" href="style.css?v=cards77">
+  <link rel="stylesheet" href="style.css?v=services80">
   <script defer src="vendor/lenis/lenis.min.js"></script>
   <script defer src="equipment.js?v=truck-poses"></script>
   <link rel="stylesheet" href="access.css">
   <script defer src="access.js"></script>
   <script defer src="shared.js?v=access1"></script>
-  <script defer src="demo.js?v=hero79"></script>
+  <script defer src="demo.js?v=services80"></script>
 </head>
 <body>
   <div class="preloader" role="status" aria-label="Загрузка FLYROCK">
@@ -107,7 +107,7 @@
       <section id="services" class="services" aria-label="Наши услуги">
         <div class="equipment">
           <canvas role="img" aria-label="Буровая установка"></canvas>
-          <div class="still"><img src="assets/rig.webp" alt="Буровая установка" loading="lazy"></div>
+          <div class="still"><img alt="Буровая установка" loading="lazy"></div>
         </div>
         <div class="heading">
           <p class="label section-tag">Наши услуги</p>
@@ -115,11 +115,10 @@
         </div>
         <div class="choices">
           <div class="selector" role="group" aria-label="Выбор услуги">
-            <button data-machine="rig" aria-pressed="true"><img src="assets/rig-icon.svg" alt="">Буровзрывные работы</button>
-            <button data-machine="excavator" aria-pressed="false"><img src="assets/excavator-icon.svg" alt="">Экскавация горной массы</button>
-            <button data-machine="truck" aria-pressed="false"><img src="assets/truck-icon.svg" alt="">Транспортировка</button>
-            <span>Проектирование БВР</span>
-            <a class="all" href="excavation.html">Все услуги<img src="assets/button-next-white.svg" alt=""></a>
+            <button data-machine="rig" aria-pressed="true"><span class="chip-icon"><img src="assets/rig-icon.svg?v=80" alt=""></span>Буровзрывные работы</button>
+            <button data-machine="excavator" aria-pressed="false"><span class="chip-icon"><img src="assets/excavator-icon.svg?v=80" alt=""></span>Экскавация горной массы</button>
+            <button data-machine="truck" aria-pressed="false"><span class="chip-icon"><img src="assets/truck-icon.svg?v=80" alt=""></span>Транспортировка</button>
+            <span><span class="chip-icon"><img src="assets/bvr-icon.svg" alt=""></span>Проектирование БВР</span>
           </div>
           <div class="note">
             <img src="assets/info.svg" alt="">
@@ -140,7 +139,10 @@
             <p class="service-lead">FLYROCK обеспечивает <br>транспортировку горной массы</p>
             <p>Доставляем горную массу к местам <br>переработки и складирования карьерными <br>самосвалами высокой грузоподъёмности. <br>Контролируем каждый этап перевозки, <br>соблюдая сроки и требования безопасности</p>
           </div>
-          <a class="more" href="excavation.html">Узнать больше<img src="assets/more.svg" alt=""></a>
+          <div class="service-links">
+            <a class="more" href="excavation.html">Узнать больше<img src="assets/more.svg?v=80" alt=""></a>
+            <a class="pill all" href="excavation.html">Все услуги<img src="assets/services-grid.svg" alt=""></a>
+          </div>
         </aside>
       </section>
       <section class="fleet" id="fleet" aria-label="Техника и оборудование">

@@ -233,14 +233,14 @@ function startDemo() {
   const equipment = canDraw && createEquipmentView(canvas);
   const machines = {
     rig: {
-      title: 'Буровзрывные\nработы', alt: 'Буровая установка'
+      title: 'Буровзрывные\nработы', alt: 'Буровая установка', still: 'rig.png'
     },
     excavator: {
-      title: 'Экскавация\nгорной массы', alt: 'Гусеничный экскаватор'
+      title: 'Экскавация\nгорной массы', alt: 'Гусеничный экскаватор', still: 'excavator.webp'
     },
     truck: {
       title: 'Транспортировка\nгорной массы', alt: 'Карьерный самосвал с поднятым кузовом',
-      still: 'tipping-truck'
+      still: 'tipping-truck.webp'
     }
   };
   let active, frame, lastTime, yaw, pitch, targetYaw, targetPitch;
@@ -320,7 +320,7 @@ function startDemo() {
     }
     if (!canDraw) {
       const img = services.querySelector('.still img');
-      img.src = 'assets/' + (active.still || id) + '.webp';
+      img.src = 'assets/' + active.still;
       img.alt = active.alt;
     }
     if (canDraw) {
