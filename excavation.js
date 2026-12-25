@@ -33,9 +33,10 @@ function startExcavation() {
   let scale, heroHeight;
   const {prepare, finishAll} = createReveals(() => scale);
   const showText = prepare(page.querySelectorAll(
-    'h1, .service-summary p, h2, .service-figure > *, .service-details p, .stages-intro'
+    'h1, .service-summary p, h2, .service-figure > *, .service-details p, .stages-intro, .tech-summary p'
   ));
   initStages(page.querySelector('.stage-list'));
+  initTechGallery(page.querySelector('.tech-gallery'));
   for (const {frame, image} of photos) setupPhotoReveal(frame, [image]);
 
   function updateScroll() {
@@ -87,4 +88,78 @@ function startExcavation() {
       header.inert = main.inert = false;
       scrolling.configure();
     });
+}
+
+function initTechGallery(gallery) {
+  const buttons = [...gallery.querySelectorAll('button')];
+  const images = [...gallery.querySelectorAll('.tech-photos img')];
+  let active = 0, request = 0, visible = false, timer;
+
+  function updatePlayback() {
+    if (!timer) return;
+    if (visible && !document.hidden && !reduced.matches) timer.play();
+    else timer.pause();
+  }
+
+  function restart() {
+    timer?.cancel();
+    const next = (active + 1) % images.length;
+    images[next].loading = 'eager';
+    const progress = buttons[active].querySelector('.tech-progress');
+    timer = progress.animate({transform: ['scaleY(0)', 'scaleY(1)']}, {
+      duration: 5000, fill: 'forwards'
+    });
+    timer.onfinish = () => select(next);
+    updatePlayback();
+  }
+
+  function display(index) {
+    const previous = images[active];
+    const current = images[index];
+    for (const [i, image] of images.entries()) {
+      image.getAnimations().forEach(animation => animation.cancel());
+      image.hidden = i !== index;
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    }
+    active = index;
+    if (reduced.matches) return;
+
+    previous.hidden = false;
+    previous.animate({filter: ['brightness(1)', 'brightness(.8)']}, 800);
+    const reveal = current.animate([
+      {clipPath: 'polygon(-80% 0, -72% 0, 0 100%, -80% 100%)', transform: 'scale(1.09)', zIndex: 1},
+      {clipPath: 'polygon(-80% 0, 100% 0, 172% 100%, -80% 100%)', transform: 'scale(1)', zIndex: 1}
+    ], {duration: 800, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards'});
+    reveal.onfinish = () => {
+      previous.hidden = true;
+      reveal.cancel();
+    };
+  }
+
+  async function select(index) {
+    const id = ++request;
+    if (timer) {
+      timer.onfinish = null;
+      timer.pause();
+    }
+    const image = images[index];
+    image.loading = 'eager';
+    // Keep the previous photo visible until the most recent selection is ready.
+    await image.decode().catch(() => {});
+    if (id !== request) return;
+    if (index !== active && image.naturalWidth) display(index);
+    restart();
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => select(index));
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .15;
+    if (visible && !request) select(active);
+    else updatePlayback();
+  }, {threshold: .15});
+  observer.observe(gallery);
+  document.addEventListener('visibilitychange', updatePlayback);
+  reduced.addEventListener('change', updatePlayback);
 }

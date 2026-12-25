@@ -83,7 +83,7 @@ function initStages(row) {
       const facets = get('Грани'), arrow = get('Направление');
       const guides = get(loading ? 'Траектория' : 'Проекция');
       const guide = guides.querySelector('path');
-      rock.setAttribute('fill', 'var(--black)');
+      rock.setAttribute('fill', 'var(--stage-background)');
       return t => {
         const drop = loading
           ? smooth(t, .06, .54) - smooth(t, .58, .98)
