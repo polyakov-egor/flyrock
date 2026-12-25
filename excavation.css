@@ -190,7 +190,6 @@ header a, .crumbs a { color: inherit; text-decoration: none }
 }
 .tech-thumbs { display: grid; align-content: start; gap: 20px }
 .tech-thumbs button { position: relative; height: 150px; background: #f3f3f3 }
-.tech-thumbs button:hover { outline: 1px solid var(--black); outline-offset: 3px }
 @media (prefers-reduced-motion: reduce) {
   .tech-thumbs [aria-pressed="true"] { outline: 2px solid var(--black); outline-offset: 3px }
 }
