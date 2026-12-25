@@ -92,7 +92,8 @@ function startExcavation() {
 
 function initTechGallery(gallery) {
   const buttons = [...gallery.querySelectorAll('button')];
-  const images = [...gallery.querySelectorAll('.tech-photos img')];
+  const slides = [...gallery.querySelectorAll('.tech-slide')];
+  const images = slides.map(slide => slide.querySelector('img'));
   let active = 0, request = 0, visible = false, timer;
 
   function updatePlayback() {
@@ -114,22 +115,26 @@ function initTechGallery(gallery) {
   }
 
   function display(index) {
-    const previous = images[active];
-    const current = images[index];
-    for (const [i, image] of images.entries()) {
-      image.getAnimations().forEach(animation => animation.cancel());
-      image.hidden = i !== index;
+    const previous = slides[active];
+    const current = slides[index];
+    for (const [i, slide] of slides.entries()) {
+      slide.getAnimations({subtree: true}).forEach(animation => animation.cancel());
+      slide.hidden = i !== index;
       buttons[i].setAttribute('aria-pressed', String(i === index));
     }
     active = index;
     if (reduced.matches) return;
 
     previous.hidden = false;
-    previous.animate({filter: ['brightness(1)', 'brightness(.8)']}, 800);
-    const reveal = current.animate([
-      {clipPath: 'polygon(-80% 0, -72% 0, 0 100%, -80% 100%)', transform: 'scale(1.09)', zIndex: 1},
-      {clipPath: 'polygon(-80% 0, 100% 0, 172% 100%, -80% 100%)', transform: 'scale(1)', zIndex: 1}
-    ], {duration: 800, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards'});
+    const timing = {duration: 950, easing: 'cubic-bezier(.65,0,.2,1)'};
+    previous.animate({filter: ['brightness(1)', 'brightness(.8)']}, timing);
+    images[index].animate({transform: ['scale(1.09)', 'scale(1)']}, timing);
+    // Match the service photo notch, independent of the image crop and zoom.
+    const mask = y => `polygon(0 0, 100% 0, 100% ${y}, 58.6% calc(${y} + 22.14cqw),
+      51.56% calc(${y} + 22.14cqw), 51.56% calc(${y} + 27.35cqw), 0 ${y})`;
+    const reveal = current.animate({
+      clipPath: [mask('-27.35cqw'), mask('100%')], zIndex: [1, 1]
+    }, {...timing, fill: 'forwards'});
     reveal.onfinish = () => {
       previous.hidden = true;
       reveal.cancel();

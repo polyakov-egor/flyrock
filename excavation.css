@@ -201,7 +201,6 @@ header a, .crumbs a { color: inherit; text-decoration: none }
   transform-origin: top;
   transform: scaleY(0);
 }
-.tech-photos { position: relative; overflow: clip; background: #f3f3f3 }
-.tech-photos img { position: absolute; inset: 0 }
-.tech-photos img[hidden] { display: none }
-.tech-photos img:first-child { top: -21.12%; height: 161.76%; object-fit: fill }
+.tech-photos { position: relative; overflow: clip; background: #f3f3f3; container-type: inline-size }
+.tech-slide, .tech-slide img { position: absolute; inset: 0 }
+.tech-slide:first-child img { top: -21.12%; height: 161.76%; object-fit: fill }
