@@ -51,10 +51,9 @@ function startDemo() {
     // The entire page is scaled, so limit the pinned column in design coordinates.
     const travel = Math.max(0, Math.min(pinTravel, (scrollY - pinStart) / scale));
     intro.style.translate = '0 ' + travel + 'px';
-    // Keep moving past the first sight of the footer, until the quarry leaves the viewport.
-    const end = geographyTop + geographyHeight;
-    const anchor = Math.max(geographyTop, end - innerHeight);
-    const shift = (Math.min(Math.max(scrollY, geographyTop - innerHeight), end) - anchor) * .5 / scale;
+    // Match the design crop when the section reaches the top of the viewport.
+    const travelY = Math.min(geographyHeight, Math.max(-innerHeight, scrollY - geographyTop));
+    const shift = travelY * .5 / scale;
     quarry.style.translate = reduced.matches ? 'none' : '0 ' + shift + 'px';
   }
   function positionHero() {

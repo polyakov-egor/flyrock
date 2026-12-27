@@ -752,9 +752,9 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   position: absolute;
   will-change: translate;
   z-index: -2;
-  left: 0;
-  top: -45px;
-  width: 100%;
+  right: 0;
+  top: -15.3%;
+  width: 127.6%;
   aspect-ratio: 1965 / 2456;
 }
 .geography::before {
