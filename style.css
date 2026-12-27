@@ -170,13 +170,13 @@ main::after {
   --title-top: clamp(104px, var(--hero-row) * .18, 148px);
   top: var(--title-top);
   left: 40px;
-  font-size: clamp(32px, (var(--hero-row) - var(--title-top) - 96px) / 2.65, 220px);
+  width: 1160px;
+  font-size: clamp(32px, (var(--hero-row) - var(--title-top) - 190px) / 2.4, 190px);
   line-height: .8;
   font-weight: 400;
   letter-spacing: -.03em;
 }
 .hero h1 span:first-child { color: var(--paper) }
-.hero h1 span:last-of-type { line-height: .9 }
 .hero .scroll-down { top: calc(var(--hero-row) - 48px); left: 40px; background: rgb(255 255 255 / 10%) }
 .hero-copy {
   --copy-top: calc(var(--hero-row) - 156px);
