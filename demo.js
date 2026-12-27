@@ -177,21 +177,17 @@ function startDemo() {
 
   const stats = about.querySelector('.stats');
   const slides = [...stats.children];
-  const meter = about.querySelector('.progress');
-  const fill = meter.firstElementChild.animate(
+  const fill = about.querySelector('.progress span').animate(
     [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}],
     {duration: 5000, fill: 'both'}
   );
   fill.pause();
-  let slide = 0, visible = false, started = false, paused = false;
+  let slide = 0, visible = false, started = false;
 
   function syncMeter() {
-    const automatic = !paused && !reduced.matches;
-    if (automatic && visible && !document.hidden) fill.play();
+    if (!reduced.matches && visible && !document.hidden) fill.play();
     else fill.pause();
-    meter.disabled = reduced.matches;
-    meter.setAttribute('aria-label', paused ? 'Продолжить смену показателей' : 'Приостановить смену показателей');
-    stats.setAttribute('aria-live', automatic ? 'off' : 'polite');
+    stats.setAttribute('aria-live', reduced.matches ? 'polite' : 'off');
   }
   function showStat(step) {
     const previous = slides[slide];
@@ -210,10 +206,6 @@ function startDemo() {
   fill.onfinish = () => showStat(1);
   about.querySelectorAll('[data-step]').forEach(button => {
     button.addEventListener('click', () => showStat(Number(button.dataset.step)));
-  });
-  meter.addEventListener('click', () => {
-    paused = !paused;
-    syncMeter();
   });
   document.addEventListener('visibilitychange', syncMeter);
   reduced.addEventListener('change', () => {

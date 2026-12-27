@@ -359,12 +359,11 @@ header nav, .contact { gap: 20px }
 .story { position: absolute; top: 250px; right: 40px; display: grid; gap: 80px }
 .story h2 { font-size: 52px; font-weight: 500; line-height: 1.1 }
 em { font-style: normal; color: var(--red) }
-.progress { height: 24px; margin-block: -8px; display: grid; align-items: center }
+.progress { height: 8px; display: grid; align-items: center; pointer-events: none }
 .progress::before, .progress::after { content: ""; grid-area: 1 / 1 }
 .progress::before { height: 8px; border-radius: 40px; background: white }
 .progress::after, .progress span { height: 2px; background: var(--grey) }
 .progress span { grid-area: 1 / 1; z-index: 1; background: var(--paper); transform-origin: left; transform: scaleX(0) }
-.progress:focus-visible span { height: 3px }
 .stats { display: grid; font-weight: 400 }
 .stat { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between }
 .stat[aria-hidden="true"] { visibility: hidden }
