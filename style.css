@@ -753,7 +753,7 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   will-change: translate;
   z-index: -2;
   right: 0;
-  top: -8.61%;
+  top: -15.21%;
   width: 115.26%;
   aspect-ratio: 1965 / 2456;
 }
