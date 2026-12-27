@@ -1167,7 +1167,7 @@ const serviceEntrance = {angle: 24, duration: 480, steps: 58};
 function createScene(canvas, palette) {
   const truck = {build: () => haulTruck(true), x: 599, y: 677, pixelsPerUnit: 44.65};
   const cameras = {
-    rig: {build: drillRig, x: 613, y: 530, pixelsPerUnit: 80.24},
+    rig: {build: drillRig, x: 613, y: 530, pixelsPerUnit: 72.216},
     excavator: {build: excavator, x: 664, y: 614, pixelsPerUnit: 40.87},
     truck,
     movingTruck: {...truck, build: () => haulTruck(true, true)}

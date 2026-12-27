@@ -398,7 +398,7 @@ canvas { width: 100%; height: 100% }
 }
 .static .still { display: block }
 .static canvas { display: none }
-[data-active="rig"] .still { inset: 4% 2% -2% 7% }
+[data-active="rig"] .still { inset: 4% 2% -2% 7%; scale: .9 }
 .still img { position: absolute; width: 103.85%; left: -.94%; top: 9.3% }
 [data-active="excavator"] .still img { width: 86.02%; left: 7.92%; top: 14.89% }
 [data-active="truck"] .still img { width: 86.03%; left: 11.36%; top: 16.63% }
