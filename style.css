@@ -746,8 +746,10 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   position: relative;
   isolation: isolate;
   overflow: clip;
-  --card-top: 548px;
-  padding-block: var(--card-top) 250px;
+  --card-top: 598px;
+  /* Keep the landscape framing when the map card shrinks on short screens. */
+  min-height: 1798px;
+  padding-block: var(--card-top) 300px;
   color: white;
   background: var(--black);
 }
@@ -756,11 +758,11 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   will-change: translate;
   z-index: -2;
   left: 0;
-  top: -32.73%;
+  top: -23.9%;
   width: 100%;
   height: auto;
   /* Cover the visible area throughout half-speed parallax in tall windows. */
-  min-height: calc(82.73% + 50dvh / var(--scale, 1));
+  min-height: calc(73.9% + 50dvh / var(--scale, 1));
   object-fit: cover;
 }
 .geography::before {
@@ -770,7 +772,7 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   z-index: -1;
   background: rgb(0 0 0 / 40%);
 }
-.geography-heading { position: absolute; left: 40px; top: 150px }
+.geography-heading { position: absolute; left: 40px; top: 200px }
 .geography-heading .section-tag { background: transparent; color: #fff9 }
 .geography h2 { font-size: 96px; letter-spacing: -.02em; font-weight: 500 }
 .geography-copy {
