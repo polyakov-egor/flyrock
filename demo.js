@@ -53,9 +53,7 @@ function startDemo() {
     intro.style.translate = '0 ' + travel + 'px';
     // Match the design crop when the section reaches the top of the viewport.
     const travelY = Math.min(geographyHeight, Math.max(-innerHeight, scrollY - geographyTop));
-    // Ease the downward drift into the spare ground below the excavator.
-    const offset = travelY * .5 / scale;
-    const shift = offset / (1 + Math.max(0, offset) / 100);
+    const shift = travelY * .5 / scale;
     quarry.style.translate = reduced.matches ? 'none' : '0 ' + shift + 'px';
   }
   function positionHero() {
