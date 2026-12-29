@@ -756,7 +756,7 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
 .geography-photo {
   /* Keep the excavator in frame when the bottom of the section meets the viewport. */
   --half-window: calc(50dvh / var(--scale, 1));
-  --crop-top: clamp(460px, 1000px - var(--half-window), 600px);
+  --crop-top: clamp(500px, 1040px - var(--half-window), 700px);
   position: absolute;
   will-change: translate;
   z-index: -2;
@@ -767,6 +767,9 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   /* Cover the visible area throughout half-speed parallax in tall windows. */
   min-height: calc(50% + var(--crop-top) + var(--half-window));
   object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .geography-photo { --crop-top: 500px }
 }
 .geography::before {
   content: "";
