@@ -148,7 +148,7 @@ function startDemo() {
   const {prepare, observer, reveal, finishReveal, finishAll} = createReveals(() => scale);
   // Reveal only original labels, leaving the rolling hover copies untouched.
   const copy = page.querySelectorAll(`
-    h1, h2, .hero-copy p, .note p, .service-copy:not([hidden]) p,
+    h1, h2, .hero-overline, .hero-copy p, .note p, .service-copy:not([hidden]) p,
     .geography-copy p, .region-card h3, .region-result p, .project-count,
     .footer-intro p, .footer-label, .footer-contacts p,
     .footer-bottom > p, .footer-credit > span:first-child,

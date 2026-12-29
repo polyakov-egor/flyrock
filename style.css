@@ -140,7 +140,7 @@ main::after {
 .about, .services { position: relative }
 .hero {
   --hero-height: max(1442px, var(--hero-row) + 360px);
-  --photo-overhang: 158px;
+  --title-top: clamp(146px, var(--hero-row) * .205, 190px);
   position: relative;
   height: var(--hero-height);
   overflow: hidden;
@@ -149,31 +149,34 @@ main::after {
 }
 .hero-photo {
   position: absolute;
-  left: -1.94%;
-  bottom: calc(-1 * var(--photo-overhang));
-  width: 157.39%;
-  height: calc((100% + var(--photo-overhang)) * 1.4165);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 45% center;
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, rgb(0 0 0 / 50%), transparent 670px),
-    linear-gradient(to right, rgb(0 0 0 / 50%), transparent);
+  background: linear-gradient(to right, rgb(0 0 0 / 50%), transparent);
   z-index: 1;
 }
 .hero > :not(.hero-photo) { position: absolute; z-index: 1 }
+.hero-overline {
+  top: max(96px, var(--title-top) - 62px);
+  left: 40px;
+  color: #fff9;
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
 .hero h1 {
-  --title-top: clamp(104px, var(--hero-row) * .18, 148px);
   top: var(--title-top);
   left: 40px;
-  width: 1160px;
-  font-size: clamp(32px, (var(--hero-row) - var(--title-top) - 190px) / 2.55, 190px);
-  line-height: .85;
-  font-weight: 400;
+  width: 1366px;
+  font-size: clamp(32px, (var(--hero-row) - var(--title-top) - 190px) / 3, 148px);
+  line-height: 1;
+  font-weight: 500;
   letter-spacing: -.03em;
 }
 .hero h1 span:first-child { color: var(--paper) }
@@ -720,7 +723,7 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
 .footer-policy:hover { color: #fffc }
 .footer-top {
   align-self: start;
-  margin: 2px 0 0 116px;
+  margin-top: 2px;
   display: flex;
   align-items: center;
   gap: 7px;
