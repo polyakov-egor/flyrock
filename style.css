@@ -497,7 +497,7 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   align-items: start;
   isolation: isolate;
   overflow: hidden;
-  height: 720px;
+  height: 650px;
   padding: 40px;
   background: #f3f3f3;
 }
@@ -510,6 +510,9 @@ aside { top: calc(var(--service-gap) + 56px); bottom: var(--service-gap); right:
   content: "";
   background: linear-gradient(transparent 50%, black 80%);
   opacity: var(--shade);
+}
+.digger .machine-mask::after {
+  background: linear-gradient(transparent 34.554%, black 76.853%);
 }
 .machine-image { width: 100%; height: 100%; object-fit: cover }
 .machine-tag {
